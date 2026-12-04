@@ -1,46 +1,62 @@
-/** The theme: an original, bouncy festive loop. Written here as data; music.ts plays it. */
+/** The theme: Jingle Bells (Pierpont, 1857), chorus then verse, on chimes. Written here as data; music.ts plays it. */
 
 export type Part = 'pad' | 'stab' | 'bass' | 'lead' | 'bell' | 'kick' | 'clap';
 
 /** `at` and `for` are in seconds from the top of the loop. */
 export type Note = { at: number; for: number; part: Part; midi?: number };
 
-export const BPM = 150;
+export const BPM = 160;
 const BEAT = 60 / BPM;
 export const BAR = BEAT * 4;
 
-/** Where the i-th eighth note of a bar falls, with a swing. */
-const eighth = (i: number) => BEAT * (Math.floor(i / 2) + (i % 2) * 0.62);
+/** Where the i-th eighth note of a bar falls, with a light, sleigh-ride lilt. */
+const eighth = (i: number) => BEAT * (Math.floor(i / 2) + (i % 2) * 0.58);
 
 type Chord = { pad: number[]; root: number };
 
 const CHORDS: Record<string, Chord> = {
 	D: { pad: [62, 66, 69], root: 38 },
-	Bm: { pad: [59, 62, 66], root: 35 },
 	G: { pad: [59, 62, 67], root: 43 },
 	A: { pad: [57, 61, 64], root: 45 },
-	'F#m': { pad: [57, 61, 66], root: 42 },
-	Em: { pad: [59, 64, 67], root: 40 },
+	E: { pad: [56, 59, 64], root: 40 },
 };
 
 /** One line per bar: its chord, then eight eighths of tune (`.` rest, `-` hold). */
 const SONG: [chord: string, tune: string][] = [
-	['D', 'A4 . F#4 A4 D5 - . .'],
-	['Bm', 'B4 . F#4 . D5 C#5 B4 .'],
-	['G', 'G4 B4 D5 . E5 - D5 B4'],
-	['A', 'C#5 - A4 - . . E4 F#4'],
-	['D', 'A4 . F#4 A4 D5 - . D5'],
-	['F#m', 'C#5 . A4 C#5 F#5 - E5 .'],
-	['G', 'D5 - B4 D5 G5 - F#5 E5'],
-	['A', 'E5 - - - . A4 B4 C#5'],
-	['G', 'D5 D5 . B4 G4 - B4 D5'],
-	['A', 'E5 E5 . C#5 A4 - C#5 E5'],
-	['F#m', 'F#5 - E5 C#5 A4 - C#5 .'],
-	['Bm', 'D5 - C#5 B4 F#4 - . B4'],
-	['Em', 'G4 B4 E5 . G5 - F#5 E5'],
-	['A', 'A4 C#5 E5 . A5 - G5 E5'],
-	['D', 'F#5 - D5 - A4 D5 F#5 A5'],
-	['A', 'E5 - . C#5 A4 . . .'],
+	// Jingle bells, jingle bells, jingle all the way…
+	['D', 'F#5 - F#5 - F#5 - - -'],
+	['D', 'F#5 - F#5 - F#5 - - -'],
+	['D', 'F#5 - A5 - D5 - - E5'],
+	['D', 'F#5 - - - - - - -'],
+	['G', 'G5 - G5 - G5 - - G5'],
+	['D', 'G5 - F#5 - F#5 - F#5 F#5'],
+	['E', 'F#5 - E5 - E5 - F#5 -'],
+	['A', 'E5 - - - A5 - - -'],
+	['D', 'F#5 - F#5 - F#5 - - -'],
+	['D', 'F#5 - F#5 - F#5 - - -'],
+	['D', 'F#5 - A5 - D5 - - E5'],
+	['D', 'F#5 - - - - - - -'],
+	['G', 'G5 - G5 - G5 - - G5'],
+	['D', 'G5 - F#5 - F#5 - F#5 F#5'],
+	['A', 'A5 - A5 - G5 - E5 -'],
+	['D', 'D5 - - - - - - -'],
+	// Dashing through the snow…
+	['D', 'A4 - F#5 - E5 - D5 -'],
+	['D', 'A4 - - - - - A4 A4'],
+	['D', 'A4 - F#5 - E5 - D5 -'],
+	['G', 'B4 - - - - - - -'],
+	['G', 'B4 - G5 - F#5 - E5 -'],
+	['A', 'C#5 - - - - - - -'],
+	['A', 'A5 - A5 - G5 - E5 -'],
+	['D', 'F#5 - - - - - - -'],
+	['D', 'A4 - F#5 - E5 - D5 -'],
+	['D', 'A4 - - - - - - -'],
+	['D', 'A4 - F#5 - E5 - D5 -'],
+	['G', 'B4 - - - - - B4 -'],
+	['G', 'B4 - G5 - F#5 - E5 -'],
+	['A', 'A5 - A5 - A5 - A5 -'],
+	['A', 'B5 - A5 - G5 - E5 -'],
+	['D', 'D5 - - - A5 - - -'],
 ];
 
 export const BARS = SONG.length;
