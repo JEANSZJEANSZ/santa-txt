@@ -1,0 +1,75 @@
+:root {
+	--night: #05060c;
+	--night-2: #0f1220;
+	--moon: #f1e9dc;
+	--moon-soft: rgba(241, 233, 220, 0.62);
+	--line: rgba(241, 233, 220, 0.28);
+	--accent: #ff5b2e;
+	--pine: #35b56a;
+	--gold: #e8c988;
+	--serif: 'Fraunces', 'Times New Roman', serif;
+	--mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', monospace;
+
+	color-scheme: dark;
+	color: var(--moon);
+	background: var(--night);
+	font-family: var(--mono);
+	font-size: 16px;
+	line-height: 1.5;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	min-height: 100svh;
+}
+
+h1,
+h2 {
+	font-family: var(--serif);
+	font-weight: 400;
+	margin: 0;
+}
+
+button,
+textarea {
+	font: inherit;
+	color: inherit;
+}
+
+button {
+	cursor: pointer;
+	background: transparent;
+	border: 2px solid var(--line);
+	padding: 0.55rem 1.1rem;
+}
+
+button:hover:not(:disabled) {
+	border-color: var(--moon);
+}
+
+button:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+
+button:focus-visible,
+textarea:focus-visible {
+	outline: 2px solid var(--gold);
+	outline-offset: 3px;
+}
+
+button.primary {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: #14110f;
+	box-shadow: 4px 4px 0 var(--moon);
+}
+
+button.primary:hover:not(:disabled) {
+	border-color: var(--accent);
+	filter: brightness(1.08);
+}
